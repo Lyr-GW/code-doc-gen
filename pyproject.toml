@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "code-doc-gen"
+version = "0.1.0"
+description = "AI-powered structured HTML documentation for any codebase module"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Lin Wei (Lyr-GW)", email = "linwei100@huawei.com"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Documentation",
+    "Topic :: Software Development :: Code Generators",
+]
+keywords = ["documentation", "html", "code-analysis", "ai", "learning"]
+dependencies = [
+    "jinja2>=3.0",
+    "click>=8.0",
+    "pyyaml>=6.0",
+]
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+codedoc = "codedoc.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["codedoc*"]
